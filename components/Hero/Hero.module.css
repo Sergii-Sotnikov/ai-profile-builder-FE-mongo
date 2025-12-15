@@ -1,0 +1,156 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  /* динамическая высота: не меньше 500px и не больше 900px */
+  min-height: clamp(500px, 85svh, 900px);
+  min-height: 1100px;
+  background-image: url("/img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* затемнение */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.18) 35%,
+    rgba(0, 0, 0, 0.05) 60%,
+    transparent 100%
+  );
+}
+
+.container {
+    padding-left: 30px;
+}
+
+/* слой, который управляет вертикальным выравниванием */
+.inner {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-end; /* логотип и блок — внизу hero */
+  height: 100%;
+  padding: 148px 0px 100px 56px;
+}
+
+/* картинка-логотип */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+/* блок с текстом */
+.content {
+  max-width: 460px;
+  background-color: rgba(181, 140, 97, 0.55);
+  padding: 24px 32px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* подзаголовок */
+.subtitle {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 24px;
+
+  /* эффект слегка тёплого света */
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+
+/* кнопка */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 28px;
+  border-radius: 999px;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  background: var(--accent);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    background-color 0.2s ease-out;
+}
+
+.cta:hover {
+  background-color: #d69f6c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.cta:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================
+     адаптив
+====================== */
+
+@media (max-width: 767px) {
+  .content {
+    max-width: 100%;
+    padding: 20px 22px;
+  }
+
+  .image {
+    width: 85%;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .cta {
+    font-size: 15px;
+    padding: 10px 22px;
+  }
+
+  .inner {
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content {
+    max-width: 520px;
+    padding: 32px 40px;
+  }
+
+  .image {
+    width: 450px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .cta {
+    font-size: 18px;
+  }
+}

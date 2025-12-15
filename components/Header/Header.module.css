@@ -1,0 +1,233 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  background-color: var(--bg-header);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(139, 90, 48, 0.08);
+}
+
+/* Локальный контейнер хедера */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 12px var(--container-padding-mobile);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Левая часть — логотип */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.image {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Правая часть — меню + переключатель языка */
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* НАВИГАЦИЯ */
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 479.98px) {
+  .navList {
+    display: none;
+  }
+}
+
+.navItem {
+  list-style: none;
+}
+
+.navItemLink {
+  position: relative;
+  padding: 6px 0;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  color: var(--text-main);
+  transition: color 0.25s ease-out;
+
+  z-index: 1;
+}
+
+/* ===== ЭФФЕКТ МУКИ НА ХОВЕР ===== */
+
+.navItemLink::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  width: 0;
+  height: 0;
+  opacity: 0;
+  z-index: -1;
+
+  background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 35%, transparent 70%),
+      radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, transparent 60%),
+      radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 55%);
+
+  filter: blur(10px);
+
+  transition:
+    opacity 0.4s ease,
+    width 0.4s ease,
+    height 0.4s ease;
+}
+
+.navItemLink:hover {
+  color: var(--text-muted);
+}
+
+.navItemLink:hover::after {
+  width: 190%;
+  height: 210%;
+  opacity: 1;
+}
+
+/* ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА */
+
+.langSwitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 4px;
+  min-width: 90px;
+  border-radius: 999px;
+
+  background: rgba(255, 243, 221, 0.85);
+  border: 1px solid rgba(139, 90, 48, 0.18);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+
+  font-size: 12px;
+}
+
+.langButton {
+  position: relative;
+  z-index: 2;
+
+  flex: 1 1 0;
+  padding: 4px 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.langButtonActive {
+  color: var(--text-main);
+  transform: translateY(-0.5px);
+}
+
+/* Бегунок под активным языком */
+
+.langThumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+
+  width: calc(50% - 6px);
+  border-radius: 999px;
+
+  background: radial-gradient(circle at 20% 20%, #ffffff 0, #ffe9c8 40%, #f3cda0 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+
+  transition: transform 0.22s ease-out;
+  z-index: 1;
+}
+
+/* позиция: слева (UA) */
+.langThumbLeft {
+  transform: translateX(0);
+}
+
+/* позиция: справа (FR) */
+.langThumbRight {
+  transform: translateX(100%);
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--container-padding-tablet);
+    padding-block: 14px;
+  }
+
+  .navList {
+    gap: 32px;
+  }
+
+  .navItemLink {
+    font-size: 24px;
+  }
+
+  .langSwitch {
+    min-width: 100px;
+    font-size: 13px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--container-padding-desktop);
+    padding-block: 16px;
+  }
+
+  .navList {
+    gap: 40px;
+  }
+
+  .navItemLink {
+    font-size: 24px;
+  }
+}
